@@ -1,0 +1,43 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow p-4" style="max-width: 450px; width: 100%;">
+    <h3 class="text-center text-primary mb-3">Verify Your Email</h3>
+    <p class="text-muted text-center mb-4">
+      We've sent a verification code to 
+      <span class="fw-semibold">{{ verifyOtpForm.get('email')?.value }}</span>.
+      Please enter it below.
+    </p>
+
+    <form [formGroup]="verifyOtpForm" (ngSubmit)="submit()">
+      <!-- OTP Code -->
+      <div class="mb-3 position-relative">
+        <label class="form-label">Verification Code <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          formControlName="otpCode"
+          maxlength="6"
+          class="form-control"
+          placeholder="Enter OTP"
+        />
+
+        <!-- Error messages -->
+         @if(verifyOtpForm.get('otpCode')?.touched && verifyOtpForm.get('otpCode')?.hasError('required')){
+        <div class="text-danger small mt-1">
+          OTP code is required.
+        </div>}
+        @if(verifyOtpForm.get('otpCode')?.touched && verifyOtpForm.get('otpCode')?.hasError('minlength')){
+        <div class="text-danger small">
+          OTP must be at least 4 digits.
+        </div>}
+        @if(verifyOtpForm.get('otpCode')?.touched && verifyOtpForm.get('otpCode')?.hasError('maxlength')){
+        <div class="text-danger small">
+          OTP cannot be more than 6 digits.
+        </div>}
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary w-100" [disabled]="verifyOtpForm.invalid">
+        Verify
+      </button>
+    </form>
+  </div>
+</div>

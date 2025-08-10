@@ -1,0 +1,104 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+
+          
+          <!-- Title -->
+          <h3 class="mb-4 text-center fw-bold text-primary">Sign Up</h3>
+
+          <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- Name AR -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Company Name (Arabic) <span class="text-danger">*</span></label>
+              <input type="text" formControlName="nameAr" class="form-control" placeholder="أدخل الاسم بالعربية" />
+              @if(signupForm.get('nameAr')?.touched && signupForm.get('nameAr')?.invalid){
+                <div class="text-danger small mt-1">Name in Arabic is required.</div>
+              }
+            </div>
+
+            <!-- Name EN -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Company Name (English) <span class="text-danger">*</span></label>
+              <input type="text" formControlName="nameEn" class="form-control" placeholder="Enter name in English" />
+              @if(signupForm.get('nameEn')?.touched && signupForm.get('nameEn')?.invalid){
+                <div class="text-danger small mt-1">Name in English is required.</div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+              <input type="email" formControlName="email" class="form-control" placeholder="Enter email" />
+              @if(signupForm.get('email')?.touched && signupForm.get('email')?.errors?.['required']){
+                <div class="text-danger small mt-1">Email is required.</div>
+              }
+              @if(signupForm.get('email')?.touched && signupForm.get('email')?.errors?.['email']){
+                <div class="text-danger small mt-1">Invalid email format.</div>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <input type="text" formControlName="phoneNumber" class="form-control" placeholder="Enter phone number" />
+            </div>
+
+            <!-- Website -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Website URL</label>
+              <input type="url" formControlName="websiteUrl" class="form-control" placeholder="Enter website" />
+            </div>
+
+            <!-- Logo -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Company Logo</label>
+              <div class="row g-2 align-items-center">
+                
+                <!-- Input -->
+                <div class="col-12 col-md-8">
+                  <input type="file" class="form-control" (change)="onFileSelected($event)" />
+                </div>
+
+                <!-- Preview Card -->
+                <div class="col-12 col-md-4">
+                  <div class="card border-0 text-center p-2 shadow-sm rounded-3">
+                  @if(logoPreview != null)
+                      {
+                    <img 
+                    
+                         [src]="logoPreview"
+                         alt="Logo Preview"
+                         class="rounded-circle shadow-sm mx-auto"
+                         style="width: 80px; height: 80px; object-fit: cover;">
+                      }
+
+                      @if(logoPreview == null)
+                      {
+                        <div  class="text-muted small fst-italic py-4">
+                           No logo selected
+                       </div>
+                      }
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" 
+                    class="btn btn-primary w-100 fw-semibold py-2 rounded-3"
+                    [disabled]="signupForm.invalid">
+              Sign Up
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

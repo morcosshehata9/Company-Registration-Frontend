@@ -1,0 +1,18 @@
+<div class="container mt-5 text-center">
+  <!-- Logo -->
+  <div>
+    <img
+      [src]="companyLogo"
+      alt="Company Logo"
+      class="rounded-circle shadow"
+      style="width: 120px; height: 120px; object-fit: cover;"
+    />
+  </div>
+
+  <!-- Welcome Message -->
+ <div class="d-flex justify-content-center align-items-center mt-3 gap-3">
+    <h2 class="mb-0">Welcome, {{ companyName }}</h2>
+    <button class="btn btn-outline-danger btn-sm rounded-pill" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+  </div></div>
